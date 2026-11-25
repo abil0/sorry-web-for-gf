@@ -238,3 +238,84 @@ const sectionObserver = new IntersectionObserver((entries, observer) => {
 document.querySelectorAll('section').forEach(sec => {
     sectionObserver.observe(sec);
 });
+
+// ── Draggable Music Widget ──────────────────────────────────────────────
+(function () {
+    const widget = document.querySelector('.music-widget');
+    if (!widget) return;
+
+    let isDragging = false;
+    let startX, startY, origLeft, origTop;
+
+    // Elemen interaktif yang klik-nya TIDAK boleh trigger drag
+    const isInteractive = (el) =>
+        el.closest('input[type="range"]') ||
+        el.closest('.controls') ||
+        el.closest('.music-top img');
+
+    function startDrag(clientX, clientY) {
+        isDragging = true;
+        startX = clientX;
+        startY = clientY;
+
+        // Ambil posisi sekarang, ubah ke left/top absolut (buang bottom/right jika ada)
+        const rect = widget.getBoundingClientRect();
+        origLeft = rect.left;
+        origTop  = rect.top;
+
+        widget.style.left      = origLeft + 'px';
+        widget.style.top       = origTop  + 'px';
+        widget.style.bottom    = 'auto';
+        widget.style.right     = 'auto';
+        widget.style.transform = 'none';
+
+        widget.classList.add('dragging');
+    }
+
+    function moveDrag(clientX, clientY) {
+        if (!isDragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+
+        let newLeft = origLeft + dx;
+        let newTop  = origTop  + dy;
+
+        // Batas layar biar gak keluar
+        const maxLeft = window.innerWidth  - widget.offsetWidth;
+        const maxTop  = window.innerHeight - widget.offsetHeight;
+        newLeft = Math.max(0, Math.min(newLeft, maxLeft));
+        newTop  = Math.max(0, Math.min(newTop,  maxTop));
+
+        widget.style.left = newLeft + 'px';
+        widget.style.top  = newTop  + 'px';
+    }
+
+    function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        widget.classList.remove('dragging');
+    }
+
+    // --- Mouse events ---
+    widget.addEventListener('mousedown', (e) => {
+        if (isInteractive(e.target)) return;
+        e.preventDefault();
+        startDrag(e.clientX, e.clientY);
+    });
+    document.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+    document.addEventListener('mouseup',   endDrag);
+
+    // --- Touch events (mobile) ---
+    widget.addEventListener('touchstart', (e) => {
+        if (isInteractive(e.target)) return;
+        const t = e.touches[0];
+        startDrag(t.clientX, t.clientY);
+    }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        const t = e.touches[0];
+        moveDrag(t.clientX, t.clientY);
+    }, { passive: false });
+    document.addEventListener('touchend', endDrag);
+})();
