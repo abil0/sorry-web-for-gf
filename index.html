@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, My Everything</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bg-music">
+        <source src="assets/lagu/lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="petals" id="petals-container"></div>
+
+    <div id="cover-screen" onclick="showPopup()">
+        <div class="gift-box" id="gift-icon">🤍</div>
+        <div class="tap-text" id="tap-text">maafin ak pliss janji gangulang lg🤍</div>
+    </div>
+
+    <div id="popup-overlay" class="hidden">
+    <div id="popup-box">
+        <h3 class="serif">IM SOWRRYY BB PLSS 🥺</h3>
+        <div class="popup-buttons">
+            <button id="btn-yes" class="popup-btn" onclick="confirmOpenGift()">iya gapapa bb its oceyy🤍</button>
+            <button id="btn-no" class="popup-btn">Nggak mau ajg lu masih gamon ngemtod 😜</button>
+        </div>
+    </div>
+</div>
+
+    <div id="main-content">
+        
+        <div class="music-widget">
+            <div class="music-top">
+                <img id="player-cover" src="assets/cover/cover1.jpg" alt="Album Art">
+                <div class="music-info">
+                    <span class="title" id="player-title">Karolina</span>
+                    <span class="artist" id="player-artist">Sore</span>
+                </div>
+            </div>
+
+            <div class="progress-wrapper">
+    <input type="range" id="seek-bar" value="0" min="0" max="100" step="0.1">
+    <div class="time-display">
+        <span id="current-time">0:00</span>
+        <span id="duration">0:00</span>
+    </div>
+</div>
+
+            <div class="controls">
+                <span onclick="prevSong()">⏮</span>
+                <span id="play-pause-btn" onclick="toggleMusic()">⏸</span>
+                <span onclick="nextSong()">⏭</span>
+            </div>
+        </div>
+
+        <section class="hero-section">
+            <p class="subtitle">Eh haiii rememberr mee??🤍</p>
+            <h1 class="title-main serif">Buat kamu<br>my MBG</h1>
+            <h1 class="title-main serif">quena</h1>
+            <img src="assets/foto/fotoawal.jpg" alt="Pemegang Hatiku" style="width: 160px; height: 160px; object-fit: cover; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.2); box-shadow: 0 0 25px rgba(229,115,115,0.4); margin-bottom: 25px;">
+            <p class="text-body" style="margin-top:10px;">jujurr awalnya gamau alay tpi mau gmn lagi ye namanya ge web minta maap</p>
+            <div style="font-size: 24px; margin-top:20px;">🤍</div>
+            <button class="next-btn" onclick="nextSection(this)">🤍</button>
+        </section>
+
+        <section>
+            <p class="subtitle">my laguh gweh</p>
+            <h2 class="title-sub serif">Lagu yang ngingetin ak ke km </h2>
+            <p class="subtitle">klik covernya buat ganti lagu</p>
+            <div class="playlist-grid">
+
+                <div class="photo-item" style="cursor: pointer;" onclick="changeSong('assets/lagu/lagu1.mp3', 'Karolina', 'Sore', 'assets/cover/cover1.jpg')">
+                    <img src="assets/cover/cover1.jpg" alt="Cover Karolina" style="filter: none;">
+                    <p class="photo-caption" style="font-size: 16px; margin-top: 10px; color: #fff; font-family: 'Montserrat', sans-serif;">Karolina</p>
+                    <p style="font-size: 11px; color: var(--text-muted);">Sore</p>
+                </div>
+
+                <div class="photo-item" style="cursor: pointer;" onclick="changeSong('assets/lagu/lagu2.mp3', 'Aku Milikmu', 'Dewa19', 'assets/cover/cover2.jpg')">
+                    <img src="assets/cover/cover2.jpg" alt="Cover Aku Milikmu" style="filter: none;">
+                    <p class="photo-caption" style="font-size: 16px; margin-top: 10px; color: #fff; font-family: 'Montserrat', sans-serif;">Aku Milikmu</p>
+                    <p style="font-size: 11px; color: var(--text-muted);">Marcell</p>
+                </div>
+
+                <div class="photo-item" style="cursor: pointer;" onclick="changeSong('assets/lagu/lagu3.mp3', 'The art of chasin u', 'Magnolia celebration', 'assets/cover/cover3.jpg')">
+                    <img src="assets/cover/cover3.jpg" alt="Cover The art of chasin u" style="filter: none;">
+                    <p class="photo-caption" style="font-size: 16px; margin-top: 10px; color: #fff; font-family: 'Montserrat', sans-serif;">The art of chasin u</p>
+                    <p style="font-size: 11px; color: var(--text-muted);">Magnolia celebration</p>
+                </div>
+
+                <div class="photo-item" style="cursor: pointer;" onclick="changeSong('assets/lagu/lagu4.mp3', 'Superpowers', 'Daniel caesar', 'assets/cover/cover4.jpg')">
+                    <img src="assets/cover/cover4.jpg" alt="Cover Superpowers" style="filter: none;">
+                    <p class="photo-caption" style="font-size: 16px; margin-top: 10px; color: #fff; font-family: 'Montserrat', sans-serif;">Superpowers</p>
+                    <p style="font-size: 11px; color: var(--text-muted);">Daniel caesar</p>
+                </div>
+
+                <div class="photo-item" style="cursor: pointer;" onclick="changeSong('assets/lagu/lagu5.mp3', 'Sempurna', 'Andra & The Backbone', 'assets/cover/cover5.jpg')">
+                    <img src="assets/cover/cover5.jpg" alt="Cover Sempurna" style="filter: none;">
+                    <p class="photo-caption" style="font-size: 16px; margin-top: 10px; color: #fff; font-family: 'Montserrat', sans-serif;">Sempurna</p>
+                    <p style="font-size: 11px; color: var(--text-muted);">Andra & The Backbone</p>
+                </div>
+
+            </div>
+            <button class="next-btn" onclick="nextSection(this)">🤍</button>
+        </section>
+
+        <section>
+            <p class="subtitle">🌸 im really sorry love 🌸</p>
+            <h2 class="title-sub serif">queena<br>kalo kamu udah mendingan<br>aku pengen minta maaf in rl quena</h2>
+            <p class="text-body">
+                haii quena terimakasih yaa udh ngebikin hidup aku lebih bermakna akhir-akhir ini aku mau ngomong maaf aku udah nyakitin kamu aku gatau lagi apa yang harus aku lakuin biar kamu merasa lebih baik tapii dari lubuk hati paling dalam aku sayangg bgt sm kamu quena<br><br>
+               mungkin kayanya kita butuh waktu buat smsm reflexsi diri yaa biar kita tau kedepannya mau gimana ,untuk kali ini aku serahin pilihan di kamu ok , kalau kamu mau lanjut aku bakalan iyain dan aku janji ,aku bakalan berubah lebih baik dari kemaren dan aku bakalan berusaha semampuku semuanya akan kuusahakan buat kamu<br><br> oiya funfacttt ahahahah klo emg km say no ke ak, ntr ak bkln anggep km mantan terindahkuu indira udh kegusur wkwkw dan aku minta maaf yaa atas buruknya komunikasi kitaa.
+            </p>
+            <p class="serif" style="margin-top: 40px; font-style: italic; font-size: 24px; color: var(--text-muted);">
+                - indahnyaa duniawii azek rawr -
+            </p>
+            <button class="next-btn" onclick="nextSection(this)">🤍</button>
+        </section>
+
+        <section>
+            <p class="subtitle">masih banyak hal yang belum kita lakukan bersama i wish kamu dapat berkembang lebih dari sebelumnya </p>
+            <h2 class="title-sub serif">Mengapa gweh jadi suka sm lau empruy</h2>
+            <div class="reasons-grid">
+                <div class="card"><div class="card-icon">✨</div><h3 class="serif">Your Smile</h3><p>kadang gatau ya aku suka scroll fto kamu senyum jujurr cakep mampus </p></div>
+                <div class="card"><div class="card-icon">🌟</div><h3 class="serif">Your jiwa</h3><p>demn brook gelo bisa ye gw bikin kea gni syittt men ahahaah rawrr</p></div>
+                <div class="card"><div class="card-icon">💖</div><h3 class="serif">Your Kindness</h3><p>the way you love the world makes me want to be better every day bb</p></div>
+                <div class="card"><div class="card-icon">🎵</div><h3 class="serif">Your Laughter</h3><p>the sound of clown ahahahha candaa menn ketawa lu candu hehe</p></div>
+                <div class="card"><div class="card-icon">🎵</div><h3 class="serif">Your Voice</h3><p>your voice is the most beautiful sound i've ever heard eh blunder lg</p></div>
+                <div class="card"><div class="card-icon">🌸</div><h3 class="serif">Simply You</h3><p>Every version of you, every moment - you are more than enough.</p></div>
+            </div>
+            <button class="next-btn" onclick="nextSection(this)">🤍</button>
+        </section>
+
+        <section>
+            <p class="subtitle">eh maaf bidadari selendang mu masih kupakai buat elap meja </p>
+            <h2 class="title-sub serif">wopyuu<br>wopyuu</h2>
+            <div class="photo-grid">
+                <div class="photo-item"><img src="assets/foto/foto1.jpg" alt="You"><p class="photo-caption">you</p></div>
+                <div class="photo-item"><img src="assets/foto/foto2.jpg" alt="Are"><p class="photo-caption">are</p></div>
+                <div class="photo-item"><img src="assets/foto/foto3.jpg" alt="So"><p class="photo-caption">so</p></div>
+                <div class="photo-item"><img src="assets/foto/foto4.jpg" alt="Beautiful"><p class="photo-caption">beautiful</p></div>
+                <div class="photo-item"><img src="assets/foto/foto5.jpg" alt="Like"><p class="photo-caption">like</p></div>
+                <div class="photo-item"><img src="assets/foto/foto6.jpg" alt="An"><p class="photo-caption">an</p></div>
+                <div class="photo-item"><img src="assets/foto/foto7.jpg" alt="Angel"><p class="photo-caption">angel</p></div>
+                <div class="photo-item"><img src="assets/foto/foto8.jpg" alt="🤍"><p class="photo-caption">🤍</p></div>
+            </div>
+            <button class="next-btn" onclick="nextSection(this)">🤍</button>
+        </section>
+
+        <section>
+            <p class="subtitle">our memories</p>
+            <h2 class="title-sub serif">Memories That Last Forever</h2>
+            <div class="video-grid" style="margin-top: 30px;">
+                <div class="video-container" style="margin: 0; max-width: 100%;">
+                    <video controls controlsList="nodownload" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover;">
+                        <source src="assets/video/video2.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-container" style="margin: 0; max-width: 100%;">
+                    <video controls controlsList="nodownload" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover;">
+                        <source src="assets/video/video3.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-container" style="margin: 0; max-width: 100%;">
+                    <video controls controlsList="nodownload" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover;">
+                        <source src="assets/video/video4.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-container" style="margin: 0; max-width: 100%;">
+                    <img src="assets/foto/fotospec.jpg" alt="LUCUU BANGETTT😫😫" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+                </div>
+            </div>
+            <p class="text-body" style="font-size: 13px; margin-top: 20px;">Every second with you is a treasure.</p>
+            <button class="next-btn" onclick="nextSection(this)">🤍</button>
+        </section>
+
+        <section>
+            <p class="subtitle">a prayer for you</p>
+            <h2 class="title-sub serif">Doa Terbaikku</h2>
+            <div style="background: rgba(255, 255, 255, 0.03); border-left: 3px solid var(--accent); padding: 30px 40px; margin-top: 20px; max-width: 600px; border-radius: 0 15px 15px 0; box-shadow: 5px 5px 20px rgba(0,0,0,0.2);">
+                <p class="serif" style="font-size: 24px; font-style: italic; line-height: 1.8; color: #fff;">
+                    "aku tau kamu hebat quena ehh shtt jgn nyanyi kupret serius ini ok lanjut aku tau kamu bisa ngelakuin apapun yg kamu mau ,aku tau kamu mandiri , berani dll tapii jangan lupa makan dan jaga kesehatan yaa quena aku pengen kamu sehat terus dan bahagia terus aku pengen kamu sukses di semua hal yang kamu lakuin aku pengen kamu dapet semua hal yang kamu mau aku pengen kamu bahagia terus dan aku pengen kamu selalu inget kalo ada orang yang sayang sama kamu dan selalu dukung kamu di semua hal yang kamu lakuin itu aku quena aku sayang sama kamu dan aku pengen kamu bahagia terus"
+                </p>
+            </div>
+            <p class="text-body" style="font-size: 14px; margin-top: 25px;">stay safe my angel,wish you all the best aight </p>
+            <button class="next-btn" onclick="nextSection(this)">🤍</button>
+        </section>
+
+        <section>
+            <div style="font-size: 28px; letter-spacing: 10px; margin-bottom: 20px;">🌸🌺🌹</div>
+            <p class="subtitle">thank you</p>
+            <h1 class="title-sub serif">for loving me<br>terimkasih karena telah bertahan sejauh ini</h1>
+            <p class="text-body" style="font-size: 14px; max-width: 600px;">
+                 terimakasih sama diri kamu sendiri yang udah bertahan sejauh ini terimakasih karena telah bertahan dari banyaknya rintangan yang menghadang aku harap kamu selalu bahagia dan dikelilingi orang orang baik
+            </p>
+            <p class="serif" style="margin-top: 50px; font-style: italic; color: var(--text-muted); font-size:18px;">
+                made with love, just for you 🤍
+            </p>
+        </section>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
