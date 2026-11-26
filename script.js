@@ -190,7 +190,7 @@ function executeOpenGift() {
     if(isGiftOpened) return;
     isGiftOpened = true;
 
-    changeSong('assets/lagu/lagu1.mp3', 'Hanya Untuk-Mu', 'Ten2Five', 'assets/cover/cover1.jpg');
+    changeSong('assets/lagu/lagu1.mp3', 'Karolina', 'Sore', 'assets/cover/cover1.jpg');
 
     const giftIcon = document.getElementById('gift-icon');
     const tapText = document.getElementById('tap-text');
